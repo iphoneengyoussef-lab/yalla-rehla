@@ -1,24 +1,20 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>يلا رحلة</title>
+<title>Yalla Rehla</title>
 <style>body{margin:0}[hidden]{display:none!important}</style>
-</head>
-<body>
-<meta name="claude:search" content="صفحة عربية لحجز رحلات داخل مصر إلى دهب والجونة والعين السخنة وشرم الشيخ، مع اختيار طريقة الدفع وتجهيز رسالة حجز. نسخة تجريبية بأسعار أمثلة.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 /* layout: hero, trip cards grid, booking form beside live ticket */
 :root{--bg:#f1f7f7;--card:#fff;--ink:#0b2d36;--mut:#52707a;--line:#cfe0e2;--sea:#0b6e7a;--sun:#f4b53f;--cta:#c8432a;--on:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07191e;--card:#0f272e;--ink:#e8f3f3;--mut:#9ab8be;--line:#23444c;--sea:#52c3cc;--sun:#f4b53f;--cta:#ee7355;--on:#14070a;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#07191e;--card:#0f272e;--ink:#e8f3f3;--mut:#9ab8be;--line:#23444c;--sea:#52c3cc;--sun:#f4b53f;--cta:#ee7355;--on:#14070a;color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;font-size:16px;line-height:1.7;direction:rtl}
+body{background:var(--bg);color:var(--ink);font-family:Inter,Tahoma,sans-serif;font-size:16px;line-height:1.7;}
 .wrap{max-width:1000px;margin:auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:Lalezar,Cairo,sans-serif;font-weight:400;line-height:1.3;margin:0}
+h1,h2,h3{font-family:Inter,Tahoma,sans-serif;font-weight:700;line-height:1.3;margin:0}
 h1{font-size:clamp(2.4rem,8vw,4.2rem);color:var(--sea)}
 h2{font-size:1.9rem;margin:40px 0 14px}
 h3{font-size:1.5rem}
@@ -30,7 +26,7 @@ p{margin:0}
 .trip div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .trip p{color:var(--mut);font-size:.9rem;flex:1}
 .price{font-weight:700;font-variant-numeric:tabular-nums}
-button,.btn{font:700 1rem Cairo,Tahoma,sans-serif;background:var(--cta);color:var(--on);border:0;border-radius:10px;padding:10px 16px;cursor:pointer;text-decoration:none;text-align:center}
+button,.btn{font:700 1rem Inter,Tahoma,sans-serif;background:var(--cta);color:var(--on);border:0;border-radius:10px;padding:10px 16px;cursor:pointer;text-decoration:none;text-align:center}
 .alt{background:transparent;color:var(--sea);border:2px solid var(--sea)}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .book{display:grid;gap:18px;grid-template-columns:1.2fr 1fr;align-items:start}
@@ -45,7 +41,7 @@ fieldset label{display:flex;gap:8px;align-items:center;border:1px solid var(--li
 fieldset input{width:auto}
 .ticket{border-top:8px solid var(--sun)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;font-variant-numeric:tabular-nums}
-dt{color:var(--mut)}dd{margin:0;font-weight:700;text-align:left}
+dt{color:var(--mut)}dd{margin:0;font-weight:700;text-align:right}
 .how{border-top:2px dashed var(--line);padding-top:12px;font-size:.92rem}
 #out{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:10px;font-size:.9rem;margin:12px 0;user-select:all}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
@@ -64,193 +60,264 @@ nav a[aria-current]{border-color:var(--sea);background:var(--card)}
 .code{font-weight:700;letter-spacing:2px;user-select:all}
 button:disabled{opacity:.5}
 a.btn{display:inline-block}
+.lang{display:flex;justify-content:flex-end}.lang select{width:auto;padding:4px 12px;font-size:.9rem;border-radius:999px;cursor:pointer}
 </style>
+</head>
+<body>
 <main class="wrap">
-<p class="note" id="note">نسخة تجريبية: الاسم والأسعار والبرامج أمثلة لحد ما تتغير ببياناتك.</p>
-<h1>يلا رحلة</h1>
-<p>دهب، الجونة، السخنة وشرم. اختار رحلتك واحجز مكانك في دقيقة.</p>
-<nav><a href="#home">الرحلات والحجز</a><a href="#mine">حجوزاتي</a></nav>
+<div class="lang"><select id="lng" aria-label="Language"><option value="0">English</option><option value="1">Italiano</option><option value="2">Deutsch</option><option value="3">Français</option><option value="4">Español</option><option value="5">Русский</option></select></div>
+<h1>Yalla Rehla</h1>
+<p data-i="sub"></p>
+<nav><a href="#home" data-i="navH"></a><a href="#mine" data-i="navM"></a></nav>
 <section id="v-home">
-<h2>الرحلات</h2>
+<h2 data-i="hT"></h2>
 <div class="trips" id="trips"></div>
-<h2 id="booking">احجز مكانك</h2>
+<h2 id="booking" data-i="hB"></h2>
 <div class="book">
 <form id="f">
-<label>الرحلة<select id="trip"></select></label>
-<label>عدد الأفراد<input id="n" type="number" min="1" max="20" value="2"></label>
-<label>تاريخ السفر<input id="date" type="date"></label>
-<label>اسمك<input id="name" autocomplete="name"></label>
-<label>رقم موبايلك<input id="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></label>
-<fieldset><legend>طريقة الدفع</legend>
-<label><input type="radio" name="pay" id="p1" value="insta" checked>إنستاباي</label>
-<label><input type="radio" name="pay" id="p2" value="voda">فودافون كاش</label>
-<label><input type="radio" name="pay" id="p3" value="card">فيزا / ماستركارد</label>
-<label><input type="radio" name="pay" id="p4" value="cash">كاش في المكتب</label>
+<label><span data-i="lT"></span><select id="trip"></select></label>
+<label><span data-i="lN"></span><input id="n" type="number" min="1" max="20" value="2"></label>
+<label><span data-i="lD"></span><input id="date" type="date"></label>
+<label><span data-i="lNm"></span><input id="name" autocomplete="name"></label>
+<label><span data-i="lP"></span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></label>
+<fieldset><legend data-i="lPay"></legend>
+<label><input type="radio" name="pay" value="insta" checked><span data-i="p0"></span></label>
+<label><input type="radio" name="pay" value="voda"><span data-i="p1"></span></label>
+<label><input type="radio" name="pay" value="card"><span data-i="p2"></span></label>
+<label><input type="radio" name="pay" value="cash"><span data-i="p3"></span></label>
 </fieldset>
 <p id="err" role="alert"></p>
-<button type="submit" id="go">أكّد الحجز</button>
+<button type="submit" id="go" data-i="go"></button>
 </form>
 <aside class="ticket">
-<h3>تذكرتك</h3>
-<dl><dt>الرحلة</dt><dd id="sT"></dd><dt>الإجمالي</dt><dd id="sA"></dd><dt>العربون (30%)</dt><dd id="sD"></dd></dl>
+<h3 data-i="tk"></h3>
+<dl><dt data-i="lT"></dt><dd id="sT"></dd><dt data-i="lTot"></dt><dd id="sA"></dd><dt id="dD"></dt><dd id="sD"></dd></dl>
 <p class="how" id="how"></p>
 </aside>
 </div>
 </section>
 <section id="v-mine" hidden>
-<h2>حجوزاتي</h2>
+<h2 data-i="hM"></h2>
 <p id="mineMsg" role="status"></p>
 <div class="stack" id="mine"></div>
-<h2>دوّر على حجز</h2>
-<form id="tf"><label>كود الحجز<input id="tCode" dir="ltr" required></label><label>رقم الموبايل<input id="tPhone" type="tel" dir="ltr" required></label><button type="submit">اعرض الحجز</button></form>
+<h2 data-i="hF"></h2>
+<form id="tf"><label><span data-i="lC"></span><input id="tCode" dir="ltr" required></label><label><span data-i="lP"></span><input id="tPhone" type="tel" dir="ltr" required></label><button type="submit" data-i="show"></button></form>
 </section>
 <section id="v-admin" hidden>
-<h2>لوحة التحكم</h2>
-<form id="lf"><label>كلمة السر<input id="pw" type="password" autocomplete="current-password" required></label><button type="submit">دخول</button></form>
+<h2 data-i="hA"></h2>
+<form id="lf"><label><span data-i="lPw"></span><input id="pw" type="password" autocomplete="current-password" required></label><button type="submit" data-i="login"></button></form>
 <p id="aMsg" role="status"></p>
 <div id="panel" hidden>
 <p id="sum" class="price"></p>
-<div class="row"><input id="q" aria-label="بحث" placeholder="دوّر بالاسم أو الموبايل أو الكود"><button type="button" class="alt" id="ref">تحديث</button></div>
+<div class="row"><input id="q"><button type="button" class="alt" id="ref" data-i="ref"></button></div>
 <div class="stack" id="all" style="margin-top:12px"></div>
 </div>
 </section>
-<footer><a href="#admin" style="color:inherit">دخول الإدارة</a></footer>
+<footer><a href="#admin" style="color:inherit" data-i="adm"></a></footer>
 </main>
 <script>
-// حط هنا لينك الـ Web App بتاع Google Apps Script
 const API="https://script.google.com/macros/s/AKfycby_CW7S00XWA3s3UT4fFw0784mayx0hFMPE7Q8AKT2TFZ_bIhIrFed82BS59vaZ_aYmYw/exec";
 const art=(sky,body)=>`<svg viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="110" fill="${sky}"/>${body}</svg>`;
 const sea=c=>`<path d="M0 76q30-8 60 0t60 0t60 0t60 0V110H0z" fill="${c}"/>`;
 const TRIPS=[
-{n:"دهب",d:"٤ أيام: البلو هول، سفاري وادي، وقعدة على الممشى.",p:3500,a:art("#bfe3ea",'<path d="M0 80L50 30L85 62L130 18L190 70L215 48L240 68V80z" fill="#a9714f"/>'+sea("#0b6e7a"))},
-{n:"الجونة",d:"٣ أيام: لاجونات، مركب، وسهرة في المارينا.",p:4200,a:art("#f9d9a6",'<g fill="#fff6ea"><path d="M30 76V52q16-16 32 0v24z"/><rect x="68" y="46" width="34" height="30"/><path d="M110 76V56q14-14 28 0v20z"/></g><path d="M184 76V30l28 40z" fill="#c8432a"/>'+sea("#2a9d9f"))},
-{n:"العين السخنة",d:"يوم واحد: بحر وشط وغدا، رايح جاي.",p:900,a:art("#ffd9b8",'<circle cx="120" cy="74" r="34" fill="#f4893f"/>'+sea("#1d5f86"))},
-{n:"شرم الشيخ",d:"٤ أيام: رأس محمد، سنوركلينج، وخليج نعمة.",p:4800,a:art("#0e7c93",'<g fill="#f4b53f"><path d="M70 45q25-22 52 0q-27 22-52 0l-18 14V31z"/><path d="M150 72q18-15 36 0q-18 15-36 0l-12 9V63z"/></g><path d="M0 110V92q20-18 40 0t45-4t50 8t55-10t50 6v18z" fill="#c8432a"/>')}];
-const $=id=>document.getElementById(id);
-const STATUS=["مستني العربون","الحجز مؤكد","مدفوع بالكامل","ملغي"];
-const PAYS={insta:"إنستاباي",voda:"فودافون كاش",card:"فيزا / ماستركارد",cash:"كاش في المكتب"};
-let CFG={depositRate:.3,whatsapp:"",insta:"01010855909",voda:"01010855909"},pw="",all=[],mem={},ready=!API;
+{n:"Dahab",p:3500,a:art("#bfe3ea",'<path d="M0 80L50 30L85 62L130 18L190 70L215 48L240 68V80z" fill="#a9714f"/>'+sea("#0b6e7a"))},
+{n:"Gouna",p:4200,a:art("#f9d9a6",'<g fill="#fff6ea"><path d="M30 76V52q16-16 32 0v24z"/><rect x="68" y="46" width="34" height="30"/><path d="M110 76V56q14-14 28 0v20z"/></g><path d="M184 76V30l28 40z" fill="#c8432a"/>'+sea("#2a9d9f"))},
+{n:"Ain Sokhna",p:900,a:art("#ffd9b8",'<circle cx="120" cy="74" r="34" fill="#f4893f"/>'+sea("#1d5f86"))},
+{n:"Sharm El Sheikh",p:4800,a:art("#0e7c93",'<g fill="#f4b53f"><path d="M70 45q25-22 52 0q-27 22-52 0l-18 14V31z"/><path d="M150 72q18-15 36 0q-18 15-36 0l-12 9V63z"/></g><path d="M0 110V92q20-18 40 0t45-4t50 8t55-10t50 6v18z" fill="#c8432a"/>')}];
+const S=x=>[x,x,x,x],LNG=["en","it","de","fr","es","ru"];
+const D={
+sub:["Dahab, Gouna, Sokhna and Sharm. Pick your trip and book your spot in a minute.","Dahab, Gouna, Sokhna e Sharm. Scegli il viaggio e prenota il tuo posto in un minuto.","Dahab, Gouna, Sokhna und Scharm. Reise wählen und in einer Minute Platz buchen.","Dahab, Gouna, Sokhna et Charm. Choisissez votre voyage et réservez en une minute."],
+navH:["Trips & booking","Viaggi e prenotazione","Reisen & Buchung","Voyages & réservation"],
+navM:["My bookings","Le mie prenotazioni","Meine Buchungen","Mes réservations"],
+hT:["Trips","Viaggi","Reisen","Voyages"],
+hB:["Book your spot","Prenota il tuo posto","Platz buchen","Réservez votre place"],
+lT:["Trip","Viaggio","Reise","Voyage"],
+lN:["Guests","Persone","Personen","Personnes"],
+lD:["Travel date","Data di viaggio","Reisedatum","Date du voyage"],
+lNm:["Your name","Il tuo nome","Ihr Name","Votre nom"],
+lP:["Mobile number","Numero di cellulare","Handynummer","Numéro de mobile"],
+lPay:["Payment method","Metodo di pagamento","Zahlungsart","Mode de paiement"],
+p0:S("InstaPay"),p1:S("Vodafone Cash"),p2:S("Visa / Mastercard"),
+p3:["Cash at the office","Contanti in ufficio","Bar im Büro","Espèces au bureau"],
+tk:["Your ticket","Il tuo biglietto","Ihr Ticket","Votre billet"],
+lTot:["Total","Totale","Gesamt","Total"],
+lDep:["Deposit","Acconto","Anzahlung","Acompte"],
+go:["Confirm booking","Conferma prenotazione","Buchung bestätigen","Confirmer la réservation"],
+saving:["Saving your booking…","Registrazione in corso…","Buchung wird gespeichert…","Enregistrement…"],
+per:["per person","a persona","pro Person","par personne"],
+book:["Book","Prenota","Buchen","Réserver"],
+d0:["4 days: Blue Hole, wadi safari and an evening on the promenade.","4 giorni: Blue Hole, safari nel wadi e serate sul lungomare.","4 Tage: Blue Hole, Wadi-Safari und Abende an der Promenade.","4 jours : Blue Hole, safari dans le wadi et soirées sur la promenade."],
+d1:["3 days: lagoons, a boat trip and a night at the marina.","3 giorni: lagune, gita in barca e serata alla marina.","3 Tage: Lagunen, Bootsfahrt und ein Abend in der Marina.","3 jours : lagons, balade en bateau et soirée à la marina."],
+d2:["1 day: sea, beach and lunch, round trip.","1 giorno: mare, spiaggia e pranzo, andata e ritorno.","1 Tag: Meer, Strand und Mittagessen, Hin- und Rückfahrt.","1 jour : mer, plage et déjeuner, aller-retour."],
+d3:["4 days: Ras Mohammed, snorkeling and Naama Bay.","4 giorni: Ras Mohammed, snorkeling e Naama Bay.","4 Tage: Ras Mohammed, Schnorcheln und Naama Bay.","4 jours : Ras Mohammed, snorkeling et baie de Naama."],
+hM:["My bookings","Le mie prenotazioni","Meine Buchungen","Mes réservations"],
+hF:["Find a booking","Cerca una prenotazione","Buchung suchen","Retrouver une réservation"],
+lC:["Booking code","Codice prenotazione","Buchungscode","Code de réservation"],
+show:["Show booking","Mostra prenotazione","Buchung anzeigen","Afficher"],
+searching:["Searching…","Ricerca…","Suche…","Recherche…"],
+updating:["Updating your bookings…","Aggiornamento prenotazioni…","Buchungen werden aktualisiert…","Mise à jour…"],
+none:["No bookings on this device. If you booked elsewhere, search with your code below.","Nessuna prenotazione su questo dispositivo. Se hai prenotato altrove, cerca con il codice qui sotto.","Keine Buchungen auf diesem Gerät. Bei Buchung auf einem anderen Gerät unten mit dem Code suchen.","Aucune réservation sur cet appareil. Si vous avez réservé ailleurs, cherchez avec votre code ci-dessous."],
+guests:["guests","persone","Personen","personnes"],
+cancelled:["Booking cancelled","Prenotazione annullata","Buchung storniert","Réservation annulée"],
+wa:["Send transfer proof on WhatsApp","Invia la ricevuta su WhatsApp","Überweisungsbeleg per WhatsApp senden","Envoyer le justificatif sur WhatsApp"],
+waTxt:["Booking","Prenotazione","Buchung","Réservation"],
+cash:["Pay the deposit at the office within 24 hours.","Paga l'acconto in ufficio entro 24 ore.","Zahlen Sie die Anzahlung innerhalb von 24 Stunden im Büro.","Payez l'acompte au bureau sous 24 heures."],
+card:["We will send you a payment link from the payment provider. Never share your card details with anyone.","Ti invieremo un link di pagamento dal fornitore. Non condividere mai i dati della carta.","Wir senden Ihnen einen Zahlungslink des Zahlungsanbieters. Geben Sie Ihre Kartendaten nie weiter.","Nous vous enverrons un lien de paiement du prestataire. Ne communiquez jamais vos données de carte."],
+tr:["Transfer the deposit via {m}: {n}, then send the transfer receipt.","Trasferisci l'acconto tramite {m}: {n}, poi invia la ricevuta.","Überweisen Sie die Anzahlung über {m}: {n} und senden Sie den Beleg.","Virez l'acompte via {m} : {n}, puis envoyez le justificatif."],
+trNum:["(number will appear here)","(il numero apparirà qui)","(Nummer erscheint hier)","(le numéro apparaîtra ici)"],
+hA:["Admin panel","Pannello admin","Adminbereich","Panneau d'administration"],
+lPw:["Password","Password","Passwort","Mot de passe"],
+login:["Sign in","Accedi","Anmelden","Connexion"],
+loading:["Loading…","Caricamento…","Laden…","Chargement…"],
+ref:["Refresh","Aggiorna","Aktualisieren","Actualiser"],
+srch:["Search by name, mobile or code","Cerca per nome, cellulare o codice","Nach Name, Handy oder Code suchen","Rechercher par nom, mobile ou code"],
+bk:["bookings","prenotazioni","Buchungen","réservations"],
+nob:["No bookings.","Nessuna prenotazione.","Keine Buchungen.","Aucune réservation."],
+sv:["Saved","Salvato","Gespeichert","Enregistré"],
+stL:["Booking status","Stato prenotazione","Buchungsstatus","Statut de la réservation"],
+adm:["Admin sign-in","Accesso admin","Admin-Anmeldung","Accès administrateur"],
+s0:["Awaiting deposit","In attesa dell'acconto","Anzahlung ausstehend","En attente d'acompte"],
+s1:["Confirmed","Confermata","Bestätigt","Confirmée"],
+s2:["Paid in full","Pagata per intero","Vollständig bezahlt","Payée en totalité"],
+s3:["Cancelled","Annullata","Storniert","Annulée"],
+fill:["Enter travel date, your name and a valid mobile number.","Inserisci data di viaggio, nome e un numero valido.","Reisedatum, Name und gültige Handynummer eingeben.","Saisissez la date, votre nom et un numéro valide."],
+e_check_data:["Please check your details.","Controlla i dati inseriti.","Bitte Angaben prüfen.","Vérifiez vos informations."],
+e_busy:["High demand, please try again in a minute.","Molte richieste, riprova tra un minuto.","Hohe Nachfrage, bitte in einer Minute erneut versuchen.","Forte affluence, réessayez dans une minute."],
+e_not_found:["No booking matches this code and mobile number.","Nessuna prenotazione con questo codice e numero.","Keine Buchung zu Code und Handynummer gefunden.","Aucune réservation pour ce code et ce numéro."],
+e_bad_pw:["Wrong password.","Password errata.","Falsches Passwort.","Mot de passe incorrect."],
+e_no_pw:["Admin password is not set yet.","Password admin non ancora impostata.","Admin-Passwort noch nicht festgelegt.","Mot de passe admin non défini."],
+e_locked:["Too many wrong attempts, wait 15 minutes.","Troppi tentativi errati, attendi 15 minuti.","Zu viele Fehlversuche, 15 Minuten warten.","Trop de tentatives, attendez 15 minutes."],
+e_error:["Something went wrong, please try again.","Qualcosa è andato storto, riprova.","Etwas ist schiefgelaufen, bitte erneut versuchen.","Une erreur est survenue, réessayez."],
+e_offline:["No connection, please try again.","Nessuna connessione, riprova.","Keine Verbindung, bitte erneut versuchen.","Pas de connexion, réessayez."],
+e_conn:["Can't connect right now, refresh the page.","Impossibile connettersi ora, aggiorna la pagina.","Verbindung derzeit nicht möglich, Seite neu laden.","Connexion impossible, actualisez la page."]};
+
+const ES={sub:"Dahab, Gouna, Sokhna y Sharm. Elige tu viaje y reserva tu plaza en un minuto.",navH:"Viajes y reserva",navM:"Mis reservas",hT:"Viajes",hB:"Reserva tu plaza",lT:"Viaje",lN:"Personas",lD:"Fecha de viaje",lNm:"Tu nombre",lP:"Número de móvil",lPay:"Método de pago",p3:"Efectivo en la oficina",tk:"Tu billete",lTot:"Total",lDep:"Depósito",go:"Confirmar reserva",saving:"Guardando tu reserva…",per:"por persona",book:"Reservar",
+d0:"4 días: Blue Hole, safari por el wadi y noches en el paseo marítimo.",d1:"3 días: lagunas, paseo en barco y una noche en la marina.",d2:"1 día: mar, playa y almuerzo, ida y vuelta.",d3:"4 días: Ras Mohammed, snorkel y bahía de Naama.",
+hM:"Mis reservas",hF:"Buscar una reserva",lC:"Código de reserva",show:"Mostrar reserva",searching:"Buscando…",updating:"Actualizando tus reservas…",none:"No hay reservas en este dispositivo. Si reservaste en otro, busca con tu código abajo.",guests:"personas",cancelled:"Reserva cancelada",wa:"Enviar el comprobante por WhatsApp",waTxt:"Reserva",
+cash:"Paga el depósito en la oficina en un plazo de 24 horas.",card:"Te enviaremos un enlace de pago del proveedor. Nunca compartas los datos de tu tarjeta.",tr:"Transfiere el depósito por {m}: {n} y envía el comprobante.",trNum:"(el número aparecerá aquí)",
+hA:"Panel de administración",lPw:"Contraseña",login:"Entrar",loading:"Cargando…",ref:"Actualizar",srch:"Buscar por nombre, móvil o código",bk:"reservas",nob:"No hay reservas.",sv:"Guardado",stL:"Estado de la reserva",adm:"Acceso de administrador",
+s0:"Pendiente de depósito",s1:"Confirmada",s2:"Pagada por completo",s3:"Cancelada",fill:"Introduce la fecha de viaje, tu nombre y un móvil válido.",
+e_check_data:"Revisa tus datos.",e_busy:"Mucha demanda, inténtalo de nuevo en un minuto.",e_not_found:"No hay ninguna reserva con ese código y móvil.",e_bad_pw:"Contraseña incorrecta.",e_no_pw:"La contraseña de administrador aún no está configurada.",e_locked:"Demasiados intentos fallidos, espera 15 minutos.",e_error:"Algo salió mal, inténtalo de nuevo.",e_offline:"Sin conexión, inténtalo de nuevo.",e_conn:"No se puede conectar ahora, recarga la página."};
+const RU={sub:"Дахаб, Эль-Гуна, Сохна и Шарм. Выберите поездку и забронируйте место за минуту.",navH:"Поездки и бронирование",navM:"Мои бронирования",hT:"Поездки",hB:"Забронируйте место",lT:"Поездка",lN:"Количество человек",lD:"Дата поездки",lNm:"Ваше имя",lP:"Номер мобильного",lPay:"Способ оплаты",p3:"Наличными в офисе",tk:"Ваш билет",lTot:"Итого",lDep:"Предоплата",go:"Подтвердить бронь",saving:"Сохраняем бронь…",per:"за человека",book:"Забронировать",
+d0:"4 дня: Блю-Хоул, сафари по вади и вечера на набережной.",d1:"3 дня: лагуны, прогулка на лодке и вечер в марине.",d2:"1 день: море, пляж и обед, поездка туда и обратно.",d3:"4 дня: Рас-Мохаммед, снорклинг и бухта Наама.",
+hM:"Мои бронирования",hF:"Найти бронь",lC:"Код брони",show:"Показать бронь",searching:"Поиск…",updating:"Обновляем ваши брони…",none:"На этом устройстве нет броней. Если бронировали с другого, найдите по коду ниже.",guests:"чел.",cancelled:"Бронь отменена",wa:"Отправить чек в WhatsApp",waTxt:"Бронь",
+cash:"Оплатите предоплату в офисе в течение 24 часов.",card:"Мы отправим вам ссылку на оплату от платёжного провайдера. Никому не сообщайте данные карты.",tr:"Переведите предоплату через {m}: {n} и отправьте чек.",trNum:"(номер появится здесь)",
+hA:"Панель администратора",lPw:"Пароль",login:"Войти",loading:"Загрузка…",ref:"Обновить",srch:"Поиск по имени, номеру или коду",bk:"броней",nob:"Броней нет.",sv:"Сохранено",stL:"Статус брони",adm:"Вход для администратора",
+s0:"Ожидает предоплаты",s1:"Подтверждена",s2:"Оплачена полностью",s3:"Отменена",fill:"Укажите дату поездки, имя и корректный номер мобильного.",
+e_check_data:"Проверьте введённые данные.",e_busy:"Высокая нагрузка, повторите через минуту.",e_not_found:"Бронь с таким кодом и номером не найдена.",e_bad_pw:"Неверный пароль.",e_no_pw:"Пароль администратора ещё не задан.",e_locked:"Слишком много неверных попыток, подождите 15 минут.",e_error:"Что-то пошло не так, повторите попытку.",e_offline:"Нет соединения, повторите попытку.",e_conn:"Сейчас не удаётся подключиться, обновите страницу."};
+for(const k in D){D[k][4]=ES[k]??D[k][0];D[k][5]=RU[k]??D[k][0]}
+let LI=0;try{const s=localStorage.getItem("lang");LI=s!==null&&LNG[+s]?+s:Math.max(0,LNG.indexOf((navigator.language||"en").slice(0,2)))}catch(e){}
+const STATUS=["Pending deposit","Confirmed","Fully paid","Cancelled"],PAYS={insta:"InstaPay",voda:"Vodafone Cash",card:"Card",cash:"Cash at office"},PL={"InstaPay":"p0","Vodafone Cash":"p1","Card":"p2","Cash at office":"p3"};
+let CFG={depositRate:.3,whatsapp:"",insta:"",voda:""},pw="",all=[],mem={},ready=false;
+const $=id=>document.getElementById(id),t=k=>D[k][LI],er=k=>D["e_"+k]?t("e_"+k):t("e_error");
+const stat=s=>{const i=STATUS.indexOf(s);return i<0?s:t("s"+i)},pl=p=>PL[p]?t(PL[p]):p;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))??mem[k]??[]}catch(e){return mem[k]??[]}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const money=v=>Number(v).toLocaleString("en-US")+" ج.م";
+const money=v=>Number(v).toLocaleString("en-US")+" EGP";
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
-
-// من غير API الموقع بيشتغل تجريبي على الجهاز ده بس
-function demo(r){
- const db=store.get("demo");
- if(r.action==="book"){const t=TRIPS.find(x=>x.n===r.trip),total=t.p*r.count,b={...r,code:Math.random().toString(36).slice(2,10).toUpperCase(),total,deposit:Math.round(total*CFG.depositRate),status:STATUS[0]};delete b.action;store.set("demo",[b,...db]);return{ok:true,booking:b}}
- if(r.action==="track"){const b=db.find(x=>x.code===r.code.trim().toUpperCase()&&x.phone===r.phone.replace(/\D/g,""));return b?{ok:true,booking:b}:{ok:false,error:"مفيش حجز بالكود والموبايل دول"}}
- if(r.password!=="demo")return{ok:false,error:"كلمة السر غلط (في التجربة: demo)"};
- if(r.action==="status"){store.set("demo",db.map(x=>x.code===r.code?{...x,status:r.status}:x));return{ok:true}}
- return{ok:true,bookings:db};
-}
-async function call(r){
- if(!API)return demo(r);
- try{const res=await fetch(API,{method:"POST",body:JSON.stringify(r)});return await res.json()}
- catch(e){return{ok:false,error:"مفيش اتصال، جرّب تاني"}}
-}
-
+async function call(r){try{const res=await fetch(API,{method:"POST",body:JSON.stringify(r)});return await res.json()}catch(e){return{ok:false,error:"offline"}}}
 function drawTrips(){
  const sel=$("trip").value;$("trips").replaceChildren();$("trip").replaceChildren();
- TRIPS.forEach((t,i)=>{
-  $("trips").insertAdjacentHTML("beforeend",`<article class="trip">${t.a}<div><h3>${t.n}</h3><p>${t.d}</p><span class="price">${money(t.p)} للفرد</span><button type="button" data-i="${i}">احجز ${t.n}</button></div></article>`);
-  $("trip").add(new Option(t.n,i));
+ TRIPS.forEach((x,i)=>{
+  $("trips").insertAdjacentHTML("beforeend",`<article class="trip">${x.a}<div><h3>${x.n}</h3><p>${t("d"+i)}</p><span class="price">${money(x.p)} ${t("per")}</span><button type="button" data-i="${i}">${t("book")} ${x.n}</button></div></article>`);
+  $("trip").add(new Option(x.n,i));
  });
  if(sel)$("trip").value=sel;
 }
 function howTo(k){
- if(k==="كاش في المكتب")return"ادفع العربون في المكتب خلال ٢٤ ساعة.";
- if(k==="فيزا / ماستركارد")return"هنبعتلك لينك دفع من شركة الدفع. ماتبعتش بيانات الكارت لأي حد.";
- const to=k==="إنستاباي"?CFG.insta:CFG.voda;
- return"حوّل العربون على "+k+": "+(to||"(الرقم هيظهر هنا)")+" وابعت صورة التحويل.";
+ if(k==="Cash at office")return t("cash");
+ if(k==="Card")return t("card");
+ return t("tr").replace("{m}",pl(k)).replace("{n}",(k==="InstaPay"?CFG.insta:CFG.voda)||t("trNum"));
 }
 function calc(){
- const t=TRIPS[$("trip").value],n=Math.min(20,Math.max(1,parseInt($("n").value)||1)),total=t.p*n,dep=Math.round(total*CFG.depositRate),pay=PAYS[document.querySelector('[name=pay]:checked').value];
- $("sT").textContent=t.n+" × "+n;$("sA").textContent=money(total);$("sD").textContent=money(dep);$("how").textContent=howTo(pay);
- document.querySelector("dl dt:nth-of-type(3)").textContent=`العربون (${Math.round(CFG.depositRate*100)}%)`;
- return{t,n,pay};
+ const x=TRIPS[$("trip").value],n=Math.min(20,Math.max(1,parseInt($("n").value)||1)),total=x.p*n,dep=Math.round(total*CFG.depositRate),pay=PAYS[document.querySelector("[name=pay]:checked").value];
+ $("sT").textContent=x.n+" × "+n;$("sA").textContent=money(total);$("sD").textContent=money(dep);$("how").textContent=howTo(pay);
+ $("dD").textContent=t("lDep")+" ("+Math.round(CFG.depositRate*100)+"%)";
+ return{t:x,n,pay};
 }
-
 function card(b){
  const c=el("article",null,"card"),top=el("div",null,"row");
- top.append(el("strong",b.trip+" · "+b.count+" أفراد"),el("span",b.code,"code"));
- c.append(top,el("div",`${b.date} · الإجمالي ${money(b.total)} · العربون ${money(b.deposit)}`));
- if(b.status==="ملغي")c.append(el("strong","الحجز اتلغى"));
- else{const ol=el("ol",null,"steps"),at=STATUS.indexOf(b.status);STATUS.slice(0,3).forEach((s,i)=>ol.append(el("li",s,i<=at?"on":"")));c.append(ol)}
+ top.append(el("strong",b.trip+" · "+b.count+" "+t("guests")),el("span",b.code,"code"));
+ c.append(top,el("div",`${b.date} · ${t("lTot")} ${money(b.total)} · ${t("lDep")} ${money(b.deposit)}`));
+ if(b.status===STATUS[3])c.append(el("strong",t("cancelled")));
+ else{const ol=el("ol",null,"steps"),at=STATUS.indexOf(b.status);STATUS.slice(0,3).forEach((s,i)=>ol.append(el("li",stat(s),i<=at?"on":"")));c.append(ol)}
  if(b.status===STATUS[0]){
   c.append(el("div",howTo(b.pay)));
-  if(CFG.whatsapp){const a=el("a","ابعت صورة التحويل على واتساب","btn");a.href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent("حجز رقم "+b.code);a.target="_blank";a.rel="noopener";c.append(a)}
+  if(CFG.whatsapp){const a=el("a",t("wa"),"btn");a.href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(t("waTxt")+" "+b.code);a.target="_blank";a.rel="noopener";c.append(a)}
  }
  return c;
 }
 let mineRun=0;
 async function showMine(){
  const run=++mineRun,saved=store.get("mine");
- $("mineMsg").textContent=saved.length?"بنحدّث حالة حجوزاتك...":"مفيش حجوزات على الجهاز ده. لو حجزت من جهاز تاني دوّر بالكود تحت.";
+ $("mineMsg").textContent=saved.length?t("updating"):t("none");
  const got=await Promise.all(saved.map(s=>call({action:"track",code:s.code,phone:s.phone})));
  if(run!==mineRun)return;
  $("mine").replaceChildren(...got.filter(r=>r.ok).map(r=>card(r.booking)));
- if(saved.length)$("mineMsg").textContent=got.every(r=>r.ok)?"":(got.find(r=>!r.ok).error);
+ if(saved.length)$("mineMsg").textContent=got.every(r=>r.ok)?"":er(got.find(r=>!r.ok).error);
 }
 const remember=b=>store.set("mine",[{code:b.code,phone:b.phone},...store.get("mine").filter(x=>x.code!==b.code)]);
-
 function drawAll(){
- const q=$("q").value.trim().toLowerCase(),live=all.filter(b=>b.status!=="ملغي");
- $("sum").textContent=`${live.length} حجز · الإجمالي ${money(live.reduce((a,b)=>a+Number(b.total),0))}`;
+ const q=$("q").value.trim().toLowerCase(),live=all.filter(b=>b.status!==STATUS[3]);
+ $("sum").textContent=`${live.length} ${t("bk")} · ${t("lTot")} ${money(live.reduce((a,b)=>a+Number(b.total),0))}`;
  const rows=all.filter(b=>[b.name,b.phone,b.code,b.trip].join(" ").toLowerCase().includes(q));
  $("all").replaceChildren(...rows.map(b=>{
   const c=el("article",null,"card"),top=el("div",null,"row"),s=el("select");
-  STATUS.forEach(x=>s.add(new Option(x,x)));s.value=b.status;s.setAttribute("aria-label","حالة الحجز");
-  s.onchange=async()=>{s.disabled=true;const r=await call({action:"status",password:pw,code:b.code,status:s.value});if(r.ok){b.status=s.value;$("aMsg").textContent="اتحفظ"}else $("aMsg").textContent=r.error;drawAll()};
+  STATUS.forEach(x=>s.add(new Option(stat(x),x)));s.value=b.status;s.setAttribute("aria-label",t("stL"));
+  s.onchange=async()=>{s.disabled=true;const r=await call({action:"status",password:pw,code:b.code,status:s.value});if(r.ok){b.status=s.value;$("aMsg").textContent=t("sv")}else $("aMsg").textContent=er(r.error);drawAll()};
   top.append(el("strong",b.name+" · "+b.trip),s);
-  c.append(top,el("div",`${b.phone} · ${b.date} · ${b.count} أفراد · ${b.code}`),el("div",`الإجمالي ${money(b.total)} · العربون ${money(b.deposit)} · ${b.pay}`));
+  c.append(top,el("div",`${b.phone} · ${b.date} · ${b.count} ${t("guests")} · ${b.code}`),el("div",`${t("lTot")} ${money(b.total)} · ${t("lDep")} ${money(b.deposit)} · ${pl(b.pay)}`));
   return c;
  }));
- if(!rows.length)$("all").append(el("p","مفيش حجوزات."));
+ if(!rows.length)$("all").append(el("p",t("nob")));
 }
 async function loadAll(){
- $("aMsg").textContent="بنحمّل...";
+ $("aMsg").textContent=t("loading");
  const r=await call({action:"list",password:pw});
- if(!r.ok){$("aMsg").textContent=r.error;return}
+ if(!r.ok){$("aMsg").textContent=er(r.error);return}
  all=r.bookings;$("aMsg").textContent="";$("lf").hidden=true;$("panel").hidden=false;drawAll();
 }
-
 function route(){
  const v=["mine","admin"].includes(location.hash.slice(1))?location.hash.slice(1):"home";
  for(const k of["home","mine","admin"])$("v-"+k).hidden=k!==v;
  document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  if(v==="mine"&&ready)showMine();
 }
+function apply(){
+ document.documentElement.lang=LNG[LI];
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+ $("q").placeholder=t("srch");
+ $("lng").value=LI;
+ drawTrips();calc();route();if(all.length)drawAll();
+}
+$("lng").onchange=e=>{LI=+e.target.value;try{localStorage.setItem("lang",LI)}catch(x){}apply()};
 $("f").addEventListener("input",calc);
 $("trips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("trip").value=b.dataset.i;calc();$("booking").scrollIntoView({behavior:"smooth"})});
 $("f").onsubmit=async e=>{
  e.preventDefault();if(!ready)return;
- const{t,n,pay}=calc(),name=$("name").value.trim(),phone=$("phone").value.replace(/\D/g,""),date=$("date").value;
- if(!date||!name||phone.length<10){$("err").textContent="اكتب تاريخ السفر واسمك ورقم موبايل صحيح.";return}
- $("err").textContent="";$("go").disabled=true;$("go").textContent="بنسجّل حجزك...";
- const r=await call({action:"book",trip:t.n,count:n,name,phone,date,pay});
- $("go").disabled=false;$("go").textContent="أكّد الحجز";
- if(!r.ok){$("err").textContent=r.error;return}
+ const{t:x,n,pay}=calc(),name=$("name").value.trim(),phone=$("phone").value.replace(/\D/g,""),date=$("date").value;
+ if(!date||!name||phone.length<10){$("err").textContent=t("fill");return}
+ $("err").textContent="";$("go").disabled=true;$("go").textContent=t("saving");
+ const r=await call({action:"book",trip:x.n,count:n,name,phone,date,pay});
+ $("go").disabled=false;$("go").textContent=t("go");
+ if(!r.ok){$("err").textContent=er(r.error);return}
  remember(r.booking);$("f").reset();calc();location.hash="mine";
 };
 $("tf").onsubmit=async e=>{
- e.preventDefault();$("mineMsg").textContent="بندوّر...";
+ e.preventDefault();$("mineMsg").textContent=t("searching");
  const r=await call({action:"track",code:$("tCode").value,phone:$("tPhone").value});
- if(!r.ok){$("mineMsg").textContent=r.error;return}
+ if(!r.ok){$("mineMsg").textContent=er(r.error);return}
  remember(r.booking);$("tf").reset();showMine();
 };
 $("lf").onsubmit=e=>{e.preventDefault();pw=$("pw").value;loadAll()};
 $("ref").onclick=loadAll;$("q").oninput=drawAll;
 addEventListener("hashchange",route);
 $("date").min=new Date().toLocaleDateString("en-CA");
-drawTrips();calc();route();
-if(API){
- $("note").hidden=true;$("go").disabled=true;
- fetch(API).then(r=>r.json()).then(r=>{
-  CFG=r.config;
-  TRIPS.forEach(t=>t.p=CFG.trips[t.n]??t.p);
-  ready=true;$("go").disabled=false;drawTrips();calc();route();
- }).catch(()=>{$("err").textContent="الموقع مش قادر يتصل دلوقتي، حدّث الصفحة."});
-}else $("note").textContent="نسخة تجريبية: الحجوزات بتتحفظ على جهازك بس، وكلمة سر الإدارة demo.";
+apply();$("go").disabled=true;
+fetch(API).then(r=>r.json()).then(r=>{
+ CFG=r.config;TRIPS.forEach(x=>x.p=CFG.trips[x.n]??x.p);
+ ready=true;$("go").disabled=false;drawTrips();calc();route();
+}).catch(()=>{$("err").textContent=t("e_conn")});
+
 </script>
 </body>
 </html>
