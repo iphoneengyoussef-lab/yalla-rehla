@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>يلا رحلة</title>
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<meta name="claude:search" content="صفحة عربية لحجز رحلات داخل مصر إلى دهب والجونة والعين السخنة وشرم الشيخ، مع اختيار طريقة الدفع وتجهيز رسالة حجز. نسخة تجريبية بأسعار أمثلة.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+/* layout: hero, trip cards grid, booking form beside live ticket */
+:root{--bg:#f1f7f7;--card:#fff;--ink:#0b2d36;--mut:#52707a;--line:#cfe0e2;--sea:#0b6e7a;--sun:#f4b53f;--cta:#c8432a;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07191e;--card:#0f272e;--ink:#e8f3f3;--mut:#9ab8be;--line:#23444c;--sea:#52c3cc;--sun:#f4b53f;--cta:#ee7355;--on:#14070a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07191e;--card:#0f272e;--ink:#e8f3f3;--mut:#9ab8be;--line:#23444c;--sea:#52c3cc;--sun:#f4b53f;--cta:#ee7355;--on:#14070a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;font-size:16px;line-height:1.7;direction:rtl}
+.wrap{max-width:1000px;margin:auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Lalezar,Cairo,sans-serif;font-weight:400;line-height:1.3;margin:0}
+h1{font-size:clamp(2.4rem,8vw,4.2rem);color:var(--sea)}
+h2{font-size:1.9rem;margin:40px 0 14px}
+h3{font-size:1.5rem}
+p{margin:0}
+.note{border:1px dashed var(--line);border-radius:8px;padding:6px 12px;color:var(--mut);font-size:.85rem;margin-bottom:20px}
+.trips{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.trip{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.trip svg{width:100%;height:110px;display:block}
+.trip div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.trip p{color:var(--mut);font-size:.9rem;flex:1}
+.price{font-weight:700;font-variant-numeric:tabular-nums}
+button,.btn{font:700 1rem Cairo,Tahoma,sans-serif;background:var(--cta);color:var(--on);border:0;border-radius:10px;padding:10px 16px;cursor:pointer;text-decoration:none;text-align:center}
+.alt{background:transparent;color:var(--sea);border:2px solid var(--sea)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.book{display:grid;gap:18px;grid-template-columns:1.2fr 1fr;align-items:start}
+@media(max-width:720px){.book{grid-template-columns:1fr}}
+form,.ticket{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:600;font-size:.92rem}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
+legend{font-weight:600;margin-bottom:6px}
+fieldset label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+fieldset input{width:auto}
+.ticket{border-top:8px solid var(--sun)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;font-variant-numeric:tabular-nums}
+dt{color:var(--mut)}dd{margin:0;font-weight:700;text-align:left}
+.how{border-top:2px dashed var(--line);padding-top:12px;font-size:.92rem}
+#out{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:10px;font-size:.9rem;margin:12px 0;user-select:all}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+#err{color:var(--cta);font-weight:700}
+footer{margin-top:40px;color:var(--mut);font-size:.9rem}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+nav a{color:var(--sea);border:2px solid var(--line);border-radius:999px;padding:4px 14px;text-decoration:none;font-weight:700}
+nav a[aria-current]{border-color:var(--sea);background:var(--card)}
+.stack{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0;overflow-wrap:anywhere;display:grid;gap:6px}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.row select{width:auto}
+.steps{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:4px 0;padding:0;font-size:.85rem}
+.steps li{flex:1 1 90px;border-top:5px solid var(--line);padding-top:4px;color:var(--mut)}
+.steps li.on{border-color:var(--sea);color:var(--ink);font-weight:700}
+.code{font-weight:700;letter-spacing:2px;user-select:all}
+button:disabled{opacity:.5}
+a.btn{display:inline-block}
+</style>
+<main class="wrap">
+<p class="note" id="note">نسخة تجريبية: الاسم والأسعار والبرامج أمثلة لحد ما تتغير ببياناتك.</p>
+<h1>يلا رحلة</h1>
+<p>دهب، الجونة، السخنة وشرم. اختار رحلتك واحجز مكانك في دقيقة.</p>
+<nav><a href="#home">الرحلات والحجز</a><a href="#mine">حجوزاتي</a></nav>
+<section id="v-home">
+<h2>الرحلات</h2>
+<div class="trips" id="trips"></div>
+<h2 id="booking">احجز مكانك</h2>
+<div class="book">
+<form id="f">
+<label>الرحلة<select id="trip"></select></label>
+<label>عدد الأفراد<input id="n" type="number" min="1" max="20" value="2"></label>
+<label>تاريخ السفر<input id="date" type="date"></label>
+<label>اسمك<input id="name" autocomplete="name"></label>
+<label>رقم موبايلك<input id="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></label>
+<fieldset><legend>طريقة الدفع</legend>
+<label><input type="radio" name="pay" id="p1" value="insta" checked>إنستاباي</label>
+<label><input type="radio" name="pay" id="p2" value="voda">فودافون كاش</label>
+<label><input type="radio" name="pay" id="p3" value="card">فيزا / ماستركارد</label>
+<label><input type="radio" name="pay" id="p4" value="cash">كاش في المكتب</label>
+</fieldset>
+<p id="err" role="alert"></p>
+<button type="submit" id="go">أكّد الحجز</button>
+</form>
+<aside class="ticket">
+<h3>تذكرتك</h3>
+<dl><dt>الرحلة</dt><dd id="sT"></dd><dt>الإجمالي</dt><dd id="sA"></dd><dt>العربون (30%)</dt><dd id="sD"></dd></dl>
+<p class="how" id="how"></p>
+</aside>
+</div>
+</section>
+<section id="v-mine" hidden>
+<h2>حجوزاتي</h2>
+<p id="mineMsg" role="status"></p>
+<div class="stack" id="mine"></div>
+<h2>دوّر على حجز</h2>
+<form id="tf"><label>كود الحجز<input id="tCode" dir="ltr" required></label><label>رقم الموبايل<input id="tPhone" type="tel" dir="ltr" required></label><button type="submit">اعرض الحجز</button></form>
+</section>
+<section id="v-admin" hidden>
+<h2>لوحة التحكم</h2>
+<form id="lf"><label>كلمة السر<input id="pw" type="password" autocomplete="current-password" required></label><button type="submit">دخول</button></form>
+<p id="aMsg" role="status"></p>
+<div id="panel" hidden>
+<p id="sum" class="price"></p>
+<div class="row"><input id="q" aria-label="بحث" placeholder="دوّر بالاسم أو الموبايل أو الكود"><button type="button" class="alt" id="ref">تحديث</button></div>
+<div class="stack" id="all" style="margin-top:12px"></div>
+</div>
+</section>
+<footer><a href="#admin" style="color:inherit">دخول الإدارة</a></footer>
+</main>
+<script>
+// حط هنا لينك الـ Web App بتاع Google Apps Script
+const API="https://script.google.com/macros/s/AKfycby_CW7S00XWA3s3UT4fFw0784mayx0hFMPE7Q8AKT2TFZ_bIhIrFed82BS59vaZ_aYmYw/exec";
+const art=(sky,body)=>`<svg viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="110" fill="${sky}"/>${body}</svg>`;
+const sea=c=>`<path d="M0 76q30-8 60 0t60 0t60 0t60 0V110H0z" fill="${c}"/>`;
+const TRIPS=[
+{n:"دهب",d:"٤ أيام: البلو هول، سفاري وادي، وقعدة على الممشى.",p:3500,a:art("#bfe3ea",'<path d="M0 80L50 30L85 62L130 18L190 70L215 48L240 68V80z" fill="#a9714f"/>'+sea("#0b6e7a"))},
+{n:"الجونة",d:"٣ أيام: لاجونات، مركب، وسهرة في المارينا.",p:4200,a:art("#f9d9a6",'<g fill="#fff6ea"><path d="M30 76V52q16-16 32 0v24z"/><rect x="68" y="46" width="34" height="30"/><path d="M110 76V56q14-14 28 0v20z"/></g><path d="M184 76V30l28 40z" fill="#c8432a"/>'+sea("#2a9d9f"))},
+{n:"العين السخنة",d:"يوم واحد: بحر وشط وغدا، رايح جاي.",p:900,a:art("#ffd9b8",'<circle cx="120" cy="74" r="34" fill="#f4893f"/>'+sea("#1d5f86"))},
+{n:"شرم الشيخ",d:"٤ أيام: رأس محمد، سنوركلينج، وخليج نعمة.",p:4800,a:art("#0e7c93",'<g fill="#f4b53f"><path d="M70 45q25-22 52 0q-27 22-52 0l-18 14V31z"/><path d="M150 72q18-15 36 0q-18 15-36 0l-12 9V63z"/></g><path d="M0 110V92q20-18 40 0t45-4t50 8t55-10t50 6v18z" fill="#c8432a"/>')}];
+const $=id=>document.getElementById(id);
+const STATUS=["مستني العربون","الحجز مؤكد","مدفوع بالكامل","ملغي"];
+const PAYS={insta:"إنستاباي",voda:"فودافون كاش",card:"فيزا / ماستركارد",cash:"كاش في المكتب"};
+let CFG={depositRate:.3,whatsapp:"",insta:"01010855909",voda:"01010855909"},pw="",all=[],mem={},ready=!API;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))??mem[k]??[]}catch(e){return mem[k]??[]}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const money=v=>Number(v).toLocaleString("en-US")+" ج.م";
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+
+// من غير API الموقع بيشتغل تجريبي على الجهاز ده بس
+function demo(r){
+ const db=store.get("demo");
+ if(r.action==="book"){const t=TRIPS.find(x=>x.n===r.trip),total=t.p*r.count,b={...r,code:Math.random().toString(36).slice(2,10).toUpperCase(),total,deposit:Math.round(total*CFG.depositRate),status:STATUS[0]};delete b.action;store.set("demo",[b,...db]);return{ok:true,booking:b}}
+ if(r.action==="track"){const b=db.find(x=>x.code===r.code.trim().toUpperCase()&&x.phone===r.phone.replace(/\D/g,""));return b?{ok:true,booking:b}:{ok:false,error:"مفيش حجز بالكود والموبايل دول"}}
+ if(r.password!=="demo")return{ok:false,error:"كلمة السر غلط (في التجربة: demo)"};
+ if(r.action==="status"){store.set("demo",db.map(x=>x.code===r.code?{...x,status:r.status}:x));return{ok:true}}
+ return{ok:true,bookings:db};
+}
+async function call(r){
+ if(!API)return demo(r);
+ try{const res=await fetch(API,{method:"POST",body:JSON.stringify(r)});return await res.json()}
+ catch(e){return{ok:false,error:"مفيش اتصال، جرّب تاني"}}
+}
+
+function drawTrips(){
+ const sel=$("trip").value;$("trips").replaceChildren();$("trip").replaceChildren();
+ TRIPS.forEach((t,i)=>{
+  $("trips").insertAdjacentHTML("beforeend",`<article class="trip">${t.a}<div><h3>${t.n}</h3><p>${t.d}</p><span class="price">${money(t.p)} للفرد</span><button type="button" data-i="${i}">احجز ${t.n}</button></div></article>`);
+  $("trip").add(new Option(t.n,i));
+ });
+ if(sel)$("trip").value=sel;
+}
+function howTo(k){
+ if(k==="كاش في المكتب")return"ادفع العربون في المكتب خلال ٢٤ ساعة.";
+ if(k==="فيزا / ماستركارد")return"هنبعتلك لينك دفع من شركة الدفع. ماتبعتش بيانات الكارت لأي حد.";
+ const to=k==="إنستاباي"?CFG.insta:CFG.voda;
+ return"حوّل العربون على "+k+": "+(to||"(الرقم هيظهر هنا)")+" وابعت صورة التحويل.";
+}
+function calc(){
+ const t=TRIPS[$("trip").value],n=Math.min(20,Math.max(1,parseInt($("n").value)||1)),total=t.p*n,dep=Math.round(total*CFG.depositRate),pay=PAYS[document.querySelector('[name=pay]:checked').value];
+ $("sT").textContent=t.n+" × "+n;$("sA").textContent=money(total);$("sD").textContent=money(dep);$("how").textContent=howTo(pay);
+ document.querySelector("dl dt:nth-of-type(3)").textContent=`العربون (${Math.round(CFG.depositRate*100)}%)`;
+ return{t,n,pay};
+}
+
+function card(b){
+ const c=el("article",null,"card"),top=el("div",null,"row");
+ top.append(el("strong",b.trip+" · "+b.count+" أفراد"),el("span",b.code,"code"));
+ c.append(top,el("div",`${b.date} · الإجمالي ${money(b.total)} · العربون ${money(b.deposit)}`));
+ if(b.status==="ملغي")c.append(el("strong","الحجز اتلغى"));
+ else{const ol=el("ol",null,"steps"),at=STATUS.indexOf(b.status);STATUS.slice(0,3).forEach((s,i)=>ol.append(el("li",s,i<=at?"on":"")));c.append(ol)}
+ if(b.status===STATUS[0]){
+  c.append(el("div",howTo(b.pay)));
+  if(CFG.whatsapp){const a=el("a","ابعت صورة التحويل على واتساب","btn");a.href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent("حجز رقم "+b.code);a.target="_blank";a.rel="noopener";c.append(a)}
+ }
+ return c;
+}
+let mineRun=0;
+async function showMine(){
+ const run=++mineRun,saved=store.get("mine");
+ $("mineMsg").textContent=saved.length?"بنحدّث حالة حجوزاتك...":"مفيش حجوزات على الجهاز ده. لو حجزت من جهاز تاني دوّر بالكود تحت.";
+ const got=await Promise.all(saved.map(s=>call({action:"track",code:s.code,phone:s.phone})));
+ if(run!==mineRun)return;
+ $("mine").replaceChildren(...got.filter(r=>r.ok).map(r=>card(r.booking)));
+ if(saved.length)$("mineMsg").textContent=got.every(r=>r.ok)?"":(got.find(r=>!r.ok).error);
+}
+const remember=b=>store.set("mine",[{code:b.code,phone:b.phone},...store.get("mine").filter(x=>x.code!==b.code)]);
+
+function drawAll(){
+ const q=$("q").value.trim().toLowerCase(),live=all.filter(b=>b.status!=="ملغي");
+ $("sum").textContent=`${live.length} حجز · الإجمالي ${money(live.reduce((a,b)=>a+Number(b.total),0))}`;
+ const rows=all.filter(b=>[b.name,b.phone,b.code,b.trip].join(" ").toLowerCase().includes(q));
+ $("all").replaceChildren(...rows.map(b=>{
+  const c=el("article",null,"card"),top=el("div",null,"row"),s=el("select");
+  STATUS.forEach(x=>s.add(new Option(x,x)));s.value=b.status;s.setAttribute("aria-label","حالة الحجز");
+  s.onchange=async()=>{s.disabled=true;const r=await call({action:"status",password:pw,code:b.code,status:s.value});if(r.ok){b.status=s.value;$("aMsg").textContent="اتحفظ"}else $("aMsg").textContent=r.error;drawAll()};
+  top.append(el("strong",b.name+" · "+b.trip),s);
+  c.append(top,el("div",`${b.phone} · ${b.date} · ${b.count} أفراد · ${b.code}`),el("div",`الإجمالي ${money(b.total)} · العربون ${money(b.deposit)} · ${b.pay}`));
+  return c;
+ }));
+ if(!rows.length)$("all").append(el("p","مفيش حجوزات."));
+}
+async function loadAll(){
+ $("aMsg").textContent="بنحمّل...";
+ const r=await call({action:"list",password:pw});
+ if(!r.ok){$("aMsg").textContent=r.error;return}
+ all=r.bookings;$("aMsg").textContent="";$("lf").hidden=true;$("panel").hidden=false;drawAll();
+}
+
+function route(){
+ const v=["mine","admin"].includes(location.hash.slice(1))?location.hash.slice(1):"home";
+ for(const k of["home","mine","admin"])$("v-"+k).hidden=k!==v;
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ if(v==="mine"&&ready)showMine();
+}
+$("f").addEventListener("input",calc);
+$("trips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("trip").value=b.dataset.i;calc();$("booking").scrollIntoView({behavior:"smooth"})});
+$("f").onsubmit=async e=>{
+ e.preventDefault();if(!ready)return;
+ const{t,n,pay}=calc(),name=$("name").value.trim(),phone=$("phone").value.replace(/\D/g,""),date=$("date").value;
+ if(!date||!name||phone.length<10){$("err").textContent="اكتب تاريخ السفر واسمك ورقم موبايل صحيح.";return}
+ $("err").textContent="";$("go").disabled=true;$("go").textContent="بنسجّل حجزك...";
+ const r=await call({action:"book",trip:t.n,count:n,name,phone,date,pay});
+ $("go").disabled=false;$("go").textContent="أكّد الحجز";
+ if(!r.ok){$("err").textContent=r.error;return}
+ remember(r.booking);$("f").reset();calc();location.hash="mine";
+};
+$("tf").onsubmit=async e=>{
+ e.preventDefault();$("mineMsg").textContent="بندوّر...";
+ const r=await call({action:"track",code:$("tCode").value,phone:$("tPhone").value});
+ if(!r.ok){$("mineMsg").textContent=r.error;return}
+ remember(r.booking);$("tf").reset();showMine();
+};
+$("lf").onsubmit=e=>{e.preventDefault();pw=$("pw").value;loadAll()};
+$("ref").onclick=loadAll;$("q").oninput=drawAll;
+addEventListener("hashchange",route);
+$("date").min=new Date().toLocaleDateString("en-CA");
+drawTrips();calc();route();
+if(API){
+ $("note").hidden=true;$("go").disabled=true;
+ fetch(API).then(r=>r.json()).then(r=>{
+  CFG=r.config;
+  TRIPS.forEach(t=>t.p=CFG.trips[t.n]??t.p);
+  ready=true;$("go").disabled=false;drawTrips();calc();route();
+ }).catch(()=>{$("err").textContent="الموقع مش قادر يتصل دلوقتي، حدّث الصفحة."});
+}else $("note").textContent="نسخة تجريبية: الحجوزات بتتحفظ على جهازك بس، وكلمة سر الإدارة demo.";
+</script>
+</body>
+</html>
